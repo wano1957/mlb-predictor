@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Wayne Train — Morning Edition · April 24, 2026</title>
+<style>
+  @media (prefers-color-scheme: dark) {
+    body { background: #1a1a1a; color: #e8e8e8; }
+    .divider { border-color: #444; }
+    .divider-heavy { border-color: #666; }
+    .cal-block { background: #2a2a2a; border-color: #444; }
+    .notice { background: #2a2a2a; border-color: #555; color: #bbb; }
+    .act-num { border-color: #e8e8e8; color: #e8e8e8; }
+    .hl-row { border-color: #888; }
+    .footer { border-color: #444; color: #888; }
+    .mast-title { border-color: #e8e8e8; }
+    .story-tag { color: #aaa; }
+    .story-body { color: #ccc; }
+    .cal-time { color: #aaa; }
+    .cal-note { color: #aaa; }
+    .act-text { color: #ccc; }
+    .act-text b { color: #e8e8e8; }
+    .hl-body { color: #bbb; }
+    .section-head { color: #aaa; }
+    .mast-sub { color: #aaa; }
+    .closer { color: #888; }
+  }
+  @media (prefers-color-scheme: light) {
+    body { background: #fff; color: #111; }
+    .divider { border-color: #e0e0e0; }
+    .divider-heavy { border-color: #bbb; }
+    .cal-block { background: #f5f5f5; border-color: #ddd; }
+    .notice { background: #f5f5f5; border-color: #ccc; color: #555; }
+    .act-num { border-color: #111; color: #111; }
+    .hl-row { border-color: #999; }
+    .footer { border-color: #ddd; color: #999; }
+    .mast-title { border-color: #111; }
+    .story-tag { color: #777; }
+    .story-body { color: #444; }
+    .cal-time { color: #888; }
+    .cal-note { color: #666; }
+    .act-text { color: #444; }
+    .act-text b { color: #111; }
+    .hl-body { color: #555; }
+    .section-head { color: #777; }
+    .mast-sub { color: #888; }
+    .closer { color: #aaa; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    max-width: 680px;
+    margin: 40px auto;
+    padding: 0 24px 60px;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .mast-title {
+    font-size: 28px;
+    font-weight: 600;
+    border-bottom: 3px solid;
+    padding-bottom: 10px;
+    margin-bottom: 6px;
+  }
+  .mast-sub {
+    font-size: 11px;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    margin-bottom: 2px;
+  }
+  .closer {
+    font-size: 11px;
+    text-align: right;
+    margin-bottom: 20px;
+  }
+
+  .notice {
+    border: 1px solid;
+    border-radius: 6px;
+    padding: 10px 14px;
+    font-size: 12px;
+    margin-bottom: 20px;
+  }
+
+  .section-head {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin: 24px 0 12px;
+  }
+
+  .divider { border: none; border-top: 1px solid; margin: 14px 0; }
+  .divider-heavy { border: none; border-top: 1px solid; margin: 22px 0; }
+
+  .story-tag {
+    display: block;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .story-hed {
+    display: block;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.3;
+    margin-bottom: 6px;
+  }
+  .story-body {
+    display: block;
+    font-size: 13px;
+    line-height: 1.65;
+    margin-bottom: 2px;
+  }
+
+  .cal-block {
+    border: 1px solid;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-bottom: 10px;
+  }
+  .cal-time { font-size: 11px; font-weight: 600; margin-bottom: 4px; }
+  .cal-name { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+  .cal-note { font-size: 12px; }
+
+  .act-row { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 12px; }
+  .act-num {
+    min-width: 22px; height: 22px;
+    border-radius: 50%;
+    border: 1.5px solid;
+    font-size: 10px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; margin-top: 2px;
+  }
+  .act-text { font-size: 13px; line-height: 1.6; }
+  .act-text b { font-weight: 600; }
+
+  .hl-row {
+    border-left: 2px solid;
+    padding-left: 12px;
+    margin-bottom: 12px;
+  }
+  .hl-hed { display: block; font-size: 13px; font-weight: 600; margin-bottom: 3px; }
+  .hl-body { display: block; font-size: 12px; line-height: 1.6; }
+
+  .footer {
+    font-size: 11px;
+    border-top: 1px solid;
+    padding-top: 10px;
+    margin-top: 30px;
+  }
+</style>
+</head>
+<body>
+
+<div class="mast-title">The Wayne Train — Morning Edition</div>
+<div class="mast-sub">Friday, April 24, 2026 &nbsp;·&nbsp; Berea, Kentucky &nbsp;·&nbsp; WayneTrain</div>
+<div class="closer">Closing Day · Keeneland Spring Meet 2026</div>
+
+<div class="notice">Gmail read tools weren't available this session — inbox section omitted. Say "check my email" first next time to warm the connection.</div>
+
+<div class="section-head">Top stories — ranked by what matters</div>
+
+<span class="story-tag">The Track &nbsp;·&nbsp; #1 Priority</span>
+<span class="story-hed">Today is Closing Day at Keeneland</span>
+<span class="story-body">The 2026 Spring Meet ends today after a 15-day run. Feature race: the $350,000 Bewitch (G3), 1½ miles on turf, fillies and mares, 1 p.m. post. April Selected Horses of Racing Age Sale follows the racing. Run your four-handicapper consensus (Hazelton, Leach, Plonk, Nelson) through the Tier 1 filter before committing a dollar. Last card of the meet. Be disciplined.</span>
+
+<hr class="divider">
+
+<span class="story-tag">Tomorrow &nbsp;·&nbsp; #2 Priority</span>
+<span class="story-hed">National Cornbread Festival — Saturday morning</span>
+<span class="story-body">Blocked 7:30–8:30 a.m. on the calendar. Cornbread, cast iron, the mountain South. Prime Appalachia 250 material if you haven't already tapped it for the column series.</span>
+
+<hr class="divider">
+
+<span class="story-tag">Tomorrow &nbsp;·&nbsp; #3 Priority</span>
+<span class="story-hed">Mountain Mushroom Festival — Irvine, Ky.</span>
+<span class="story-body">8:30–9:30 a.m. Saturday. Two regional festivals back to back on a Saturday morning. Either you're going to one of them, or you've got two column angles sitting in your lap.</span>
+
+<hr class="divider">
+
+<span class="story-tag">World &nbsp;·&nbsp; #4</span>
+<span class="story-hed">EU approves $106 billion Ukraine loan package</span>
+<span class="story-body">Two-year deal ends months of political deadlock, covering both economic and military needs. Ukraine has also become an unexpected weapons exporter — selling drone defense tech to Middle East nations facing the same Iranian drones Russia turned on them.</span>
+
+<hr class="divider">
+
+<span class="story-tag">Domestic &nbsp;·&nbsp; #5</span>
+<span class="story-hed">Synagogue attack plot foiled in Texas</span>
+<span class="story-body">Two young people arrested for planning a vehicle attack on a Texas congregation, intending mass casualties during services.</span>
+
+<hr class="divider">
+
+<span class="story-tag">Tech &nbsp;·&nbsp; #6</span>
+<span class="story-hed">White House targets foreign AI exploitation</span>
+<span class="story-body">Trump administration singles out China for exploiting U.S. AI models as the technology gap between the two countries narrows. Policy crackdown expected.</span>
+
+<hr class="divider-heavy">
+
+<div class="section-head">Today's schedule</div>
+
+<div class="cal-block">
+  <div class="cal-time">8:00 AM – 12:00 PM</div>
+  <div class="cal-name">The Wayne Train — morning writing block</div>
+  <div class="cal-note">Newsletter work, Appalachia 250 drafts, column material.</div>
+</div>
+
+<div class="cal-block">
+  <div class="cal-time">12:00 PM – 2:00 PM</div>
+  <div class="cal-name">The Wayne Train — afternoon session</div>
+  <div class="cal-note">Good window to lock in Keeneland handicapping before 1 p.m. post time.</div>
+</div>
+
+<div class="cal-block">
+  <div class="cal-time">2:00 PM – 4:00 PM</div>
+  <div class="cal-name">Mowing</div>
+  <div class="cal-note">Closing Day will be well underway by the time you fire up the mower.</div>
+</div>
+
+<hr class="divider-heavy">
+
+<div class="section-head">Action items</div>
+
+<div class="act-row">
+  <div class="act-num">1</div>
+  <div class="act-text"><b>Run Tier 1 consensus filter</b> before placing any Closing Day bets. Last card of the meet.</div>
+</div>
+<div class="act-row">
+  <div class="act-num">2</div>
+  <div class="act-text"><b>Log picks and results</b> in the Excel tracker before end of day. Closing day completes the meet record.</div>
+</div>
+<div class="act-row">
+  <div class="act-num">3</div>
+  <div class="act-text"><b>Confirm Saturday plans</b> — Cornbread Festival and Mountain Mushroom Festival are both early. One or both could feed the newsletter.</div>
+</div>
+<div class="act-row">
+  <div class="act-num">4</div>
+  <div class="act-text"><b>Check the MLB prediction system</b> for today's picks. Flask should have run overnight.</div>
+</div>
+<div class="act-row">
+  <div class="act-num">5</div>
+  <div class="act-text"><b>Appalachia 250</b> — consider whether a festival angle fits the series alongside the Wilderness Road piece.</div>
+</div>
+
+<hr class="divider-heavy">
+
+<div class="section-head">World headlines roundup</div>
+
+<div class="hl-row">
+  <span class="hl-hed">Strait of Hormuz under fire</span>
+  <span class="hl-body">Three vessels attacked after U.S.-Iran talks in Pakistan collapsed. Trump extended the ceasefire but kept the blockade in place.</span>
+</div>
+<div class="hl-row">
+  <span class="hl-hed">European airlines in fuel crisis</span>
+  <span class="hl-body">Soaring jet fuel costs forcing mass cancellations. Authorities warning of possible shortage if supplies aren't restocked soon.</span>
+</div>
+<div class="hl-row">
+  <span class="hl-hed">Meta cuts jobs</span>
+  <span class="hl-body">Layoffs follow two major court losses and a hard pivot to pour money into AI infrastructure.</span>
+</div>
+<div class="hl-row">
+  <span class="hl-hed">Conductor Michael Tilson Thomas dies at 81</span>
+  <span class="hl-body">Twelve-time Grammy winner, long-time San Francisco Symphony director. Gave his final performance before passing.</span>
+</div>
+<div class="hl-row">
+  <span class="hl-hed">Polymarket fraud charges filed</span>
+  <span class="hl-body">First U.S. criminal charges tied to insider trading on the prediction market. French police separately investigating possible weather data tampering at Charles de Gaulle that netted a trader thousands.</span>
+</div>
+
+<div class="footer">Sources: Google Calendar &nbsp;·&nbsp; Keeneland.com &nbsp;·&nbsp; BloodHorse &nbsp;·&nbsp; NPR &nbsp;·&nbsp; AP &nbsp;·&nbsp; Gmail unavailable this session</div>
+
+</body>
+</html>
